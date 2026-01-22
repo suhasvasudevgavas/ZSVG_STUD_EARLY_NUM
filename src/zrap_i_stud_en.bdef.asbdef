@@ -1,0 +1,30 @@
+managed implementation in class zbp_rap_i_stud_en unique;
+strict ( 2 );
+
+define behavior for zrap_i_stud_en alias stud
+persistent table zrap_stud_en
+lock master
+authorization master ( instance )
+etag master LastchangedAt
+early numbering
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) Id;
+  field ( readonly ) CreatedBy, CreatedAt, LastchangedBy, LastchangedAt, LocinstLastchangedAt;
+
+  mapping for zrap_stud_en
+    {
+      Id                   = id;
+      Fname                = fname;
+      Lname                = lname;
+      Dob                  = dob;
+      Class                = class;
+      CreatedBy            = created_by;
+      CreatedAt            = created_at;
+      LastchangedBy        = lastchanged_by;
+      LastchangedAt        = lastchanged_at;
+      LocinstLastchangedAt = locinst_lastchanged_at;
+    }
+}
